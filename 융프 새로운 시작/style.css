@@ -1,0 +1,454 @@
+/* --- 전체 페이지 기본 설정 --- */
+/* --- 전체 페이지 기본 설정 --- */
+:root {
+    --visual-color: #55a6d9;
+    --uiux-color: #62c370;
+    --frontend-color: #f7b267;
+    --strategy-color: #f76f67;
+    --project-color-1: #e06c75;
+    --project-color-2: #98c379;
+    --project-color-3: #61afef;
+    --project-color-4: #c678dd;
+    --project-color-5: #56b6c2;
+    --project-color-6: #e06c75;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #0d0d0d;
+    font-family: 'Teko', sans-serif;
+    overflow-x: hidden;
+    color: #f0f0f0;
+    scroll-behavior: smooth;
+}
+
+/* --- 로딩 화면 --- */
+#loader-wrapper{position:fixed;top:0;left:0;width:100%;height:100%;background-color:#0d0d0d;display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:9999;transition:opacity .5s ease-out}
+.ball-container{position:relative;width:100px;height:150px;display:flex;flex-direction:column;align-items:center}
+#loading-ball{width:80px;height:80px;animation:bounce-final 2.5s forwards}
+.shadow{width:50px;height:10px;background-color:rgba(0,0,0,.5);border-radius:50%;margin-top:20px;animation:shadow-final 2.5s forwards}
+.loading-text{color:#fff;font-size:2rem;letter-spacing:5px;margin-top:20px}
+@keyframes bounce-final{0%{transform:translateY(0);animation-timing-function:ease-in}18%{transform:translateY(50px);animation-timing-function:ease-out}36%{transform:translateY(15px);animation-timing-function:ease-in}54%{transform:translateY(50px);animation-timing-function:ease-out}72%{transform:translateY(35px);animation-timing-function:ease-in}90%{transform:translateY(50px);animation-timing-function:ease-out}95%{transform:translateY(45px);animation-timing-function:ease-in}100%{transform:translateY(50px)}}
+@keyframes shadow-final{0%{transform:scale(.8);opacity:.3;animation-timing-function:ease-in}18%{transform:scale(1.2);opacity:.8;animation-timing-function:ease-out}36%{transform:scale(.9);opacity:.4;animation-timing-function:ease-in}54%{transform:scale(1.1);opacity:.7;animation-timing-function:ease-out}72%{transform:scale(1);opacity:.5;animation-timing-function:ease-in}90%{transform:scale(1.05);opacity:.75;animation-timing-function:ease-out}95%{transform:scale(1.02);opacity:.6;animation-timing-function:ease-in}100%{transform:scale(1.05);opacity:.75}}
+
+/* --- 헤더 / 네비게이션 바 --- */
+#main-header{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem;box-sizing:border-box;z-index:1000;background:linear-gradient(to bottom,rgba(13,13,13,.8),transparent);opacity:0;transform:translateY(-20px);animation:fadeInHeader 1s ease-out 8.7s forwards}
+@keyframes fadeInHeader{to{opacity:1;transform:translateY(0)}}
+#main-header .logo{font-size:2rem;font-weight:700;letter-spacing:2px}
+#main-header nav ul{list-style:none;margin:0;padding:0;display:flex}
+#main-header nav li{margin-left:2rem}
+#main-header nav a{text-decoration:none;color:#f0f0f0;font-size:1.2rem;letter-spacing:1px;transition:color .3s}
+#main-header nav a:hover{color:#a0a0a0}
+
+/* --- 인트로 화면 --- */
+#content{height:100vh;color:#fff;text-align:center;opacity:0;visibility:hidden;position:relative}
+.main-intro-text{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font-size:8vw;font-weight:700;color:#fff;line-height:1;pointer-events:none}
+.main-intro-text .text-part{display:inline-block;opacity:0;animation:growAndFadeOut 6s forwards;margin:0 1vw;white-space:nowrap}
+.main-intro-text .text-part:nth-child(1){animation-delay:.5s}
+.main-intro-text .text-part:nth-child(2){animation-delay:1s}
+.main-intro-text .text-part:nth-child(3){animation-delay:1.5s}
+.main-intro-text .text-part:nth-child(4){animation-delay:2s}
+.main-intro-text .text-part:nth-child(5){animation-delay:2.5s}
+@keyframes growAndFadeOut{0%{opacity:0;transform:scale(.1) translateY(50px);filter:blur(5px)}15%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}70%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}100%{opacity:0;transform:scale(2) translateY(-100px);filter:blur(10px)}}
+
+/* --- 능력치(스탯) 섹션 --- */
+#stats-section{min-height:100vh;padding:100px 2%;box-sizing:border-box;display:flex;justify-content:center;align-items:center;background:#1a1a1a url(https://www.transparenttextures.com/patterns/dark-matter.png)}
+.stats-container{width:100%;max-width:1800px}
+.player-card{background-color:rgba(30,30,30,.7);border:1px solid #333;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem}
+.player-info{display:flex;align-items:center}
+.overall-rating{font-size:4.5rem;font-weight:700;margin-right:1.5rem;color:#f0f0f0;border:3px solid #f0f0f0;width:90px;height:90px;border-radius:50%;display:flex;justify-content:center;align-items:center}
+.player-details h1{margin:0;font-size:3rem;letter-spacing:2px}
+.player-details p{margin:0;font-size:1.1rem;color:#aaa;letter-spacing:1px}
+.player-archetype{display:flex;align-items:center;font-size:1.4rem;color:#ccc}
+.trophy-icon{width:28px;height:28px;margin-right:.7rem}
+.skills-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem}
+.skill-category{background-color:rgba(20,20,20,.5);padding:2rem;border:1px solid #2a2a2a;display:flex;flex-direction:column}
+.skill-category.wide{grid-column:span 1}
+.category-content-wrapper{display:flex;gap:2rem;align-items:flex-end}
+.dynamic-profile{width:250px;height:400px;border:2px dashed #555;display:flex;justify-content:center;align-items:center;text-align:center;color:#666;font-size:1.3rem;letter-spacing:1px;flex-shrink:0}
+.category-title{font-size:2.5rem;margin:0 0 2rem;text-align:left;letter-spacing:2px;text-transform:uppercase}
+.bars-container{display:flex;justify-content:space-around;height:400px;width:100%;align-items:flex-end}
+.skill-bar-wrapper{display:flex;flex-direction:column;align-items:center;text-align:center;width:25%;height:100%}
+.bar-bg{width:60px;height:100%;background-color:rgba(0,0,0,.3);display:flex;align-items:flex-end;order:2}
+.bar{width:100%;height:0;transition:height 2.5s cubic-bezier(.23,1,.32,1)}
+.skill-value{font-size:2.8rem;font-weight:700;order:1;margin-bottom:.5rem}
+.skill-name{font-size:1.2rem;color:#bbb;margin-top:1rem;order:3;word-break:keep-all;line-height:1.2}
+.cat-visual .category-title,.cat-visual .skill-value{color:var(--visual-color)}.cat-visual .bar{background-color:var(--visual-color)}
+.cat-uiux .category-title,.cat-uiux .skill-value{color:var(--uiux-color)}.cat-uiux .bar{background-color:var(--uiux-color)}
+.cat-frontend .category-title,.cat-frontend .skill-value{color:var(--frontend-color)}.cat-frontend .bar{background-color:var(--frontend-color)}
+.cat-strategy .category-title,.cat-strategy .skill-value{color:var(--strategy-color)}.cat-strategy .bar{background-color:var(--strategy-color)}
+
+/* --- 반응형 디자인: 능력치(스탯) 섹션 --- */
+@media (max-width: 1200px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr; /* 2열 그리드 */
+    }
+    .skill-category.wide {
+        grid-column: span 2; /* 넓은 카드는 2칸 차지 */
+    }
+    .player-card {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .player-info {
+        flex-direction: column;
+    }
+    .overall-rating {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #stats-section {
+        padding: 80px 4%;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr; /* 1열 그리드 */
+    }
+    .skill-category.wide {
+        grid-column: span 1; /* 넓은 카드도 1칸 차지 */
+    }
+    .player-details h1 { font-size: 2.5rem; }
+    .player-details p { font-size: 1rem; }
+    .overall-rating { font-size: 4rem; width: 80px; height: 80px; }
+    .category-title { font-size: 2rem; }
+    .skill-value { font-size: 2.2rem; }
+    .bars-container { height: 300px; }
+    .bar-bg { width: 45px; }
+}
+
+/* --- Works (하이라이트) 섹션 --- */
+#works-section{min-height:100vh;padding:100px 5%;background-color:#0d0d0d;text-align:center;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;position:relative;overflow:hidden}
+.section-title{font-size:5rem;font-weight:700;color:#fff;margin-bottom:4rem;letter-spacing:5px;z-index:10;position:relative;text-shadow:2px 2px 5px rgba(0,0,0,.5)}
+.playbook-court{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;max-width:1800px;height:auto;aspect-ratio:1000/530;margin:0;z-index:1}
+.court-bg{width:100%;height:100%;object-fit:contain;opacity:.3}
+.play{position:absolute;opacity:0;transition:opacity .8s ease-out,transform .8s ease-out;transform:scale(.8) translateY(20px);z-index:5}
+.play.is-visible{opacity:1;transform:scale(1) translateY(0)}
+.project-thumbnail{width:280px;background-color:#1a1a1a;border:3px solid transparent;padding:1rem;box-sizing:border-box;text-align:left;position:relative}
+.project-thumbnail img{width:100%;height:180px;object-fit:cover;margin-bottom:.8rem}
+.project-thumbnail .project-category{font-size:.9rem;color:#bbb;margin:0 0 .2rem;letter-spacing:.5px}
+.project-thumbnail h3{margin:0;font-size:1.6rem;color:#fff;letter-spacing:1px;margin-bottom:.8rem}
+.view-button{display:block;width:100%;padding:.6rem 0;background-color:#333;color:#fff;text-decoration:none;font-size:1.1rem;letter-spacing:1px;text-align:center;transition:background-color .3s;margin-top:1rem;border:1px solid #444}
+.view-button:hover{background-color:#555}
+.play-1{top:15%;left:10%;transform:rotate(-8deg)}.play-1 .project-thumbnail{border-color:var(--project-color-1)}
+.play-2{top:10%;right:10%;transform:rotate(10deg)}.play-2 .project-thumbnail{border-color:var(--project-color-2)}
+.play-3{top:45%;left:30%;transform:rotate(3deg)}.play-3 .project-thumbnail{border-color:var(--project-color-3)}
+.play-4{top:30%;right:25%;transform:rotate(-5deg)}.play-4 .project-thumbnail{border-color:var(--project-color-4)}
+.play-5{top:70%;left:5%;transform:rotate(5deg)}.play-5 .project-thumbnail{border-color:var(--project-color-5)}
+.play-6{top:65%;right:15%;transform:rotate(-12deg)}.play-6 .project-thumbnail{border-color:var(--project-color-6)}
+
+/* --- 프로젝트 상세 정보 모달 --- */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,.85);display:flex;justify-content:center;align-items:center;z-index:10000;visibility:hidden;opacity:0;transition:visibility 0s .4s,opacity .4s ease}
+.modal-overlay.is-visible{visibility:visible;opacity:1;transition-delay:0s}
+.modal-content{background-color:#1a1a1a;width:90%;max-width:1400px;max-height:90vh;overflow-y:auto;border:1px solid #444;position:relative;padding:3rem;box-sizing:border-box;transform:translateY(20px) scale(.98);transition:transform .4s ease-out}
+.modal-overlay.is-visible .modal-content{transform:translateY(0) scale(1)}
+.modal-close{position:absolute;top:1rem;right:1.5rem;background:0 0;border:none;color:#888;font-size:3rem;cursor:pointer;transition:color .3s;line-height:1}
+.modal-close:hover{color:#fff}
+.modal-grid{display:grid;grid-template-columns:2fr 1fr;gap:2.5rem}
+.modal-image-wrapper img{width:100%;height:auto;max-height:75vh;object-fit:contain}
+.modal-info-wrapper h2{font-size:3.5rem;margin:0 0 .5rem;letter-spacing:2px;color:#fff}
+.modal-info-wrapper #modal-category{font-size:1.1rem;color:#aaa;margin:0 0 2.5rem;letter-spacing:1px}
+.info-group{margin-bottom:2rem}
+.info-group h3{font-size:1.2rem;letter-spacing:2px;color:#888;margin:0 0 .5rem;border-bottom:1px solid #444;padding-bottom:.5rem}
+.info-group p,.info-group div{font-size:1.1rem;line-height:1.7;color:#ddd;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,'Open Sans','Helvetica Neue',sans-serif}
+.modal-content::-webkit-scrollbar{width:8px}
+.modal-content::-webkit-scrollbar-track{background:#1a1a1a}
+.modal-content::-webkit-scrollbar-thumb{background:#555}
+/* --- 능력치(스탯) 섹션 --- */
+#stats-section {
+    min-height: 100vh;
+    padding: 100px 2%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1a1a1a url('https://www.transparenttextures.com/patterns/dark-matter.png');
+}
+
+.stats-container {
+    width: 100%;
+    max-width: 1800px;
+}
+
+.player-card{background-color:rgba(30,30,30,.7);border:1px solid #333;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:3rem}
+.player-info{display:flex;align-items:center}
+.overall-rating{font-size:4.5rem;font-weight:700;margin-right:1.5rem;color:#f0f0f0;border:3px solid #f0f0f0;width:90px;height:90px;border-radius:50%;display:flex;justify-content:center;align-items:center}
+.player-details h1{margin:0;font-size:3rem;letter-spacing:2px}
+.player-details p{margin:0;font-size:1.1rem;color:#aaa;letter-spacing:1px}
+.player-archetype{display:flex;align-items:center;font-size:1.4rem;color:#ccc}
+.trophy-icon{width:28px;height:28px;margin-right:.7rem}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+}
+
+.skill-category {
+    background-color: rgba(20, 20, 20, 0.5);
+    padding: 2rem;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-category.wide {
+    grid-column: span 1;
+}
+
+.category-content-wrapper {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-end;
+}
+
+.dynamic-profile {
+    width: 250px;
+    height: 400px;
+    border: 2px dashed #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #666;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.category-title {
+    font-size: 2.5rem;
+    margin: 0 0 2rem;
+    text-align: left;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.bars-container {
+    display: flex;
+    justify-content: space-around;
+    height: 400px;
+    width: 100%;
+    align-items: flex-end;
+}
+
+.skill-bar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 25%;
+    height: 100%;
+}
+
+.bar-bg {
+    width: 60px;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: flex-end;
+    order: 2;
+}
+
+.bar {
+    width: 100%;
+    height: 0;
+    transition: height 2.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.skill-value {
+    font-size: 2.8rem;
+    font-weight: 700;
+    order: 1;
+    margin-bottom: 0.5rem;
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    color: #bbb;
+    margin-top: 1rem;
+    order: 3;
+    word-break: keep-all;
+    line-height: 1.2;
+}
+
+.cat-visual .category-title,.cat-visual .skill-value{color:var(--visual-color)}.cat-visual .bar{background-color:var(--visual-color)}
+.cat-uiux .category-title,.cat-uiux .skill-value{color:var(--uiux-color)}.cat-uiux .bar{background-color:var(--uiux-color)}
+.cat-frontend .category-title,.cat-frontend .skill-value{color:var(--frontend-color)}.cat-frontend .bar{background-color:var(--frontend-color)}
+.cat-strategy .category-title,.cat-strategy .skill-value{color:var(--strategy-color)}.cat-strategy .bar{background-color:var(--strategy-color)}
+
+/* --- 반응형 디자인: 능력치(스탯) 섹션 --- */
+@media (max-width: 1200px) {
+    .skills-grid {
+        grid-template-columns: 1fr 1fr; /* 2열 그리드 */
+    }
+    .skill-category.wide {
+        grid-column: span 2; /* 넓은 카드는 2칸 차지 */
+    }
+    .player-card {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    .player-info {
+        flex-direction: column;
+    }
+    .overall-rating {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #stats-section {
+        padding: 80px 4%;
+    }
+    .skills-grid {
+        grid-template-columns: 1fr; /* 1열 그리드 */
+    }
+    .skill-category.wide {
+        grid-column: span 1; /* 넓은 카드도 1칸 차지 */
+    }
+    .player-details h1 { font-size: 2.5rem; }
+    .player-details p { font-size: 1rem; }
+    .overall-rating { font-size: 4rem; width: 80px; height: 80px; }
+    .category-title { font-size: 2rem; }
+    .skill-value { font-size: 2.2rem; }
+    .bars-container { height: 300px; }
+    .bar-bg { width: 45px; }
+}
+
+/* --- Works (하이라이트) 섹션 --- */
+#works-section {
+    min-height: 100vh; 
+    padding: 100px 5%; /* 넓은 공간 확보를 위해 패딩 유지 */
+    background-color: #0d0d0d;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative; /* 자식 요소 절대 위치 지정을 위해 */
+    overflow: hidden; /* 넘치는 부분 숨김 */
+}
+
+.section-title {
+    font-size: 5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4rem;
+    letter-spacing: 5px;
+    z-index: 10; /* 코트 위에 오도록 */
+    position: relative;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5); /* 제목 그림자 추가 */
+}
+
+.playbook-court {
+    position: absolute; /* 절대 위치로 변경 */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 중앙 정렬 */
+    width: 100%;
+    max-width: 1800px; /* 코트 최대 너비 더 확장 */
+    height: auto;
+    aspect-ratio: 1000 / 530;
+    margin: 0; /* margin 초기화 */
+    z-index: 1; /* 프로젝트 썸네일 뒤로 가도록 */
+}
+
+.court-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.3; /* 코트 이미지 투명도 조절 */
+}
+
+/* 개별 프로젝트 썸네일 스타일 */
+.play {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out; /* 등장 애니메이션 */
+    transform: scale(0.8) translateY(20px); /* 초기 상태 */
+    z-index: 5; /* 코트 위에 오도록 */
+}
+
+.play.is-visible {
+    opacity: 1;
+    transform: scale(1) translateY(0); /* 최종 상태 */
+}
+
+.project-thumbnail {
+    width: 280px; /* 썸네일 크기 조정 */
+    background-color: #1a1a1a; /* 배경색 */
+    border: 3px solid transparent; /* 기본 테두리 */
+    padding: 1rem;
+    box-sizing: border-box;
+    text-align: left;
+    position: relative; /* VIEW CASE 버튼 위치를 위해 */
+}
+
+.project-thumbnail img {
+    width: 100%;
+    height: 180px; /* 이미지 높이 고정 */
+    object-fit: cover;
+    margin-bottom: 0.8rem;
+}
+
+.project-thumbnail .project-category {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin: 0 0 0.2rem;
+    letter-spacing: 0.5px;
+}
+
+.project-thumbnail h3 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+}
+
+.view-button {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: background-color 0.3s;
+    margin-top: 1rem;
+    border: 1px solid #444;
+}
+
+.view-button:hover {
+    background-color: #555;
+}
+
+/* 프로젝트별 위치 및 테두리 색상 */
+.play-1 { top: 15%; left: 10%; transform: rotate(-8deg); }
+.play-1 .project-thumbnail { border-color: var(--project-color-1); }
+
+.play-2 { top: 10%; right: 10%; transform: rotate(10deg); }
+.play-2 .project-thumbnail { border-color: var(--project-color-2); }
+
+.play-3 { top: 45%; left: 30%; transform: rotate(3deg); }
+.play-3 .project-thumbnail { border-color: var(--project-color-3); }
+
+.play-4 { top: 30%; right: 25%; transform: rotate(-5deg); }
+.play-4 .project-thumbnail { border-color: var(--project-color-4); }
+
+.play-5 { top: 70%; left: 5%; transform: rotate(5deg); }
+.play-5 .project-thumbnail { border-color: var(--project-color-5); }
+
+.play-6 { top: 65%; right: 15%; transform: rotate(-12deg); }
+.play-6 .project-thumbnail { border-color: var(--project-color-6); }
